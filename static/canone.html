@@ -4,25 +4,73 @@
     <meta charset="UTF-8">
     <title>Quanto costa l'affitto?</title>
     <link rel="stylesheet" href="/static/style.css">
+    <style>
+        hr { margin: 48px 0 8px; border: none; border-top: 2px solid #1f4e79; }
+        h2 { color: #1f4e79; margin-top: 32px; }
+        small { display: block; color: #555; }
+        table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+        th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: right; }
+        th:first-child, td:first-child { text-align: left; }
+        .esito { margin-top: 12px; }
+    </style>
 </head>
 <body>
     <h1>Quanto costa l'affitto?</h1>
+
+    <!-- SEZIONE 1: la stima del canone -->
+    <h2>Stima del canone</h2>
     <p>Scrivi i dati dell'appartamento: il modello stima il canone mensile.</p>
 
-    <form id="modulo">
+    <form id="modulo-canone">
         <label for="superficie_mq">Superficie (metri quadri)</label>
-        <input type="number" id="superficie_mq" min="20" max="160" step="any" required>
+        <input type="number" id="superficie_mq" step="any" required>
+        <small id="aiuto-superficie_mq"></small>
 
         <label for="distanza_centro_km">Distanza dal centro (km)</label>
-        <input type="number" id="distanza_centro_km" min="0" max="12" step="any" required>
+        <input type="number" id="distanza_centro_km" step="any" required>
+        <small id="aiuto-distanza_centro_km"></small>
 
         <label for="piano">Piano (0 = piano terra)</label>
-        <input type="number" id="piano" min="0" max="8" required>
+        <input type="number" id="piano" required>
+        <small id="aiuto-piano"></small>
 
         <button type="submit">Stima il canone</button>
     </form>
 
     <p id="risultato"></p>
+
+    <hr>
+
+    <!-- SEZIONE 2: l'area admin -->
+    <h1 id="admin">Area admin</h1>
+
+    <h2>Dati e limiti</h2>
+    <p>Carica un CSV con le colonne superficie_mq, distanza_centro_km e piano.
+       Il server calcola minimo, massimo e media di ogni colonna e li salva in limiti.json.
+       I limiti valgono subito anche per la stima qui sopra.</p>
+    <form id="modulo-csv">
+        <label for="file-csv">File CSV</label>
+        <input type="file" id="file-csv" accept=".csv" required>
+        <button type="submit">Calcola i limiti</button>
+    </form>
+    <p id="esito-csv" class="esito"></p>
+
+    <p id="info-limiti"></p>
+    <table id="tabella-limiti" hidden>
+        <thead>
+            <tr><th>Colonna</th><th>Minimo</th><th>Massimo</th><th>Media</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2>Modello</h2>
+    <p>Sostituisce il modello usato dal server, se ha le colonne giuste.</p>
+    <form id="modulo-modello">
+        <label for="file-modello">File joblib</label>
+        <input type="file" id="file-modello" accept=".joblib" required>
+        <button type="submit">Carica il modello</button>
+    </form>
+    <p id="esito-modello" class="esito"></p>
 
     <script src="/static/canone.js"></script>
 </body>

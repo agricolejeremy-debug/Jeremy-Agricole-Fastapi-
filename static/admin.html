@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Area admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Area admin</h1>
+    <p>Carica i dati e il modello del server.</p>
+
+    <h2>1. Dati degli appartamenti (CSV)</h2>
+    <p>Il CSV deve avere le colonne superficie_mq, distanza_centro_km e piano.
+       Il server calcola minimo e massimo di ogni colonna e li salva in limiti.json.</p>
+    <form id="modulo-csv">
+        <label for="file-csv">File CSV</label>
+        <input type="file" id="file-csv" accept=".csv" required>
+        <button type="submit">Calcola i limiti</button>
+    </form>
+    <p id="risultato-csv"></p>
+
+    <h2>2. Modello (joblib)</h2>
+    <p>Sostituisce il modello usato dal server, se ha le colonne giuste.</p>
+    <form id="modulo-modello">
+        <label for="file-modello">File joblib</label>
+        <input type="file" id="file-modello" accept=".joblib" required>
+        <button type="submit">Carica il modello</button>
+    </form>
+    <p id="risultato-modello"></p>
+
+    <h2>Limiti attuali</h2>
+    <pre id="limiti">Caricamento...</pre>
+
+    <p><a href="/canone">Vai alla pagina del canone</a></p>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>

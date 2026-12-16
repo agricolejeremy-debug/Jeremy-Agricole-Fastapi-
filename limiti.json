@@ -1,0 +1,21 @@
+{
+  "righe": 300,
+  "aggiornato_il": "2026-12-16T08:22:28",
+  "colonne": {
+    "superficie_mq": {
+      "min": 25.9,
+      "max": 151.0,
+      "media": 86.8
+    },
+    "distanza_centro_km": {
+      "min": 0.1,
+      "max": 12.0,
+      "media": 6.1
+    },
+    "piano": {
+      "min": 0.0,
+      "max": 8.0,
+      "media": 4.0
+    }
+  }
+}
